@@ -1,0 +1,29 @@
+# ROS 2 / colcon generated files
+build/
+install/
+log/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Maps, bags and local experiment outputs
+*.db3
+*.mcap
+bagfiles/
+rosbag2_*/
+
+# Local editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local camera/debug dumps
+*.raw
+*.jpg
+*.jpeg
+*.png
