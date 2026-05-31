@@ -2,28 +2,49 @@
 build/
 install/
 log/
+.colcon/
 
 # Python generated files
 __pycache__/
 *.py[cod]
 *.egg-info/
+.eggs/
+.mypy_cache/
 .pytest_cache/
+.ruff_cache/
 
 # Maps, bags and local experiment outputs
 *.db3
 *.mcap
 bagfiles/
 rosbag2_*/
+*.bag
+*.raw
 
 # Local editor and OS files
 .vscode/
 .idea/
 *.swp
+*.swo
 *~
 .DS_Store
+Thumbs.db
 
-# Local camera/debug dumps
-*.raw
+# Local Codex/agent state
+.agents/
+.codex/
+.agents/**
+.codex/**
+
+# Local camera/debug dumps and screenshots
 *.jpg
 *.jpeg
 *.png
+*.mp4
+*.avi
+*.mov
+
+# Local environment/secrets
+.env
+.env.*
+!.env.example
