@@ -465,6 +465,7 @@ class GestureTeleopNode(Node):
         self.declare_parameter('show_image', True)
         self.declare_parameter('mirror_image', True)
         self.declare_parameter('linear_speed', 0.12)
+        self.declare_parameter('turn_linear_speed', 0.08)
         self.declare_parameter('reverse_speed', 0.06)
         self.declare_parameter('angular_speed', 0.45)
         self.declare_parameter('enable_reverse', False)
@@ -487,6 +488,7 @@ class GestureTeleopNode(Node):
         self.show_image = self.get_bool_parameter('show_image')
         self.mirror_image = self.get_bool_parameter('mirror_image')
         self.linear_speed = float(self.get_parameter('linear_speed').value)
+        self.turn_linear_speed = float(self.get_parameter('turn_linear_speed').value)
         self.reverse_speed = float(self.get_parameter('reverse_speed').value)
         self.angular_speed = float(self.get_parameter('angular_speed').value)
         self.enable_reverse = self.get_bool_parameter('enable_reverse')
@@ -711,9 +713,9 @@ class GestureTeleopNode(Node):
         if gesture == BACKWARD and self.enable_reverse:
             return GestureCommand(BACKWARD, linear_x=-self.reverse_speed)
         if gesture == LEFT:
-            return GestureCommand(LEFT, angular_z=self.angular_speed)
+            return GestureCommand(LEFT, linear_x=self.turn_linear_speed, angular_z=self.angular_speed)
         if gesture == RIGHT:
-            return GestureCommand(RIGHT, angular_z=-self.angular_speed)
+            return GestureCommand(RIGHT, linear_x=self.turn_linear_speed, angular_z=-self.angular_speed)
         return GestureCommand(STOP)
 
     def publish_command(self, command):
